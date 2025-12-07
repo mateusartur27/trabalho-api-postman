@@ -1,0 +1,220 @@
+{% extends 'base.html' %}
+
+{% block title %}Recuperar Extrato{% endblock %}
+
+{% block content %}
+
+<style>
+    .btn-back {
+        display: inline-flex;
+        align-items: center;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        border: 2px solid #4caf50;
+        background: transparent;
+        color: #4caf50;
+        margin-bottom: 20px; /* Adiciona espaço entre o botão e o conteúdo */
+        position: absolute; /* Fixa a posição */
+        top: 77.3px; /* Distância do topo */
+        left: 70.5px; /* Distância da esquerda */
+        transition: all 0.3s ease;
+    }
+
+    .btn-back:hover {
+        background: #4caf50;
+        color: #ffffff;
+    }
+
+    .btn-back i {
+        font-size: 1.2rem;
+        margin-right: 8px;
+    }
+    
+    @media (max-width: 768px) {
+        .btn-back {
+            top: 50px; /* Ajuste para telas menores */
+            left: 20px;
+        }
+    }
+
+    .form-container {
+        margin: 30px auto;
+        max-width: 600px;
+        background-color: #161b22;
+        padding: 20px 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .form-container h2 {
+        font-family: 'Orbitron', sans-serif;
+        color: #4caf50;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .form-container label {
+        font-family: 'Poppins', sans-serif;
+        color: #e0e0e0;
+        font-size: 1rem;
+        margin-top: 10px;
+    }
+
+    .form-container input,
+    .form-container select,
+    .form-container button {
+        width: 100%;
+        margin-top: 10px;
+        padding: 10px;
+        font-size: 1rem;
+        border-radius: 5px;
+        border: 1px solid #4caf50;
+        background-color: #0d1117;
+        color: #e0e0e0;
+        outline: none;
+    }
+
+    .form-container button {
+        background-color: #4caf50;
+        color: #0d1117;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .form-container button:hover {
+        background-color: #34a853;
+    }
+
+    .results-container {
+        margin-top: 30px;
+        overflow-x: auto;
+    }
+
+    .results-container table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .results-container th,
+    .results-container td {
+        padding: 10px;
+        text-align: left;
+        border-bottom: 1px solid #4caf50;
+    }
+
+    .results-container th {
+        background-color: #1e272e;
+        color: #4caf50;
+    }
+
+    .results-container td {
+        background-color: #161b22;
+        color: #e0e0e0;
+    }
+
+    .saldo-info {
+        margin: 20px 0;
+        font-family: 'Poppins', sans-serif;
+        color: #e0e0e0;
+        text-align: center;
+    }
+
+    .saldo-info h3 {
+        color: #4caf50;
+        font-family: 'Orbitron', sans-serif;
+    }
+</style>
+
+<a href="/conta_corrente" class="btn-back">
+    <i>&larr;</i> Voltar
+</a>
+
+<div class="container">
+    <div class="form-container">
+        <h2>Recuperar Extrato</h2>
+        <form action="/conta_corrente/recuperar_extrato" method="post">
+            <label for="numeroConta">Número da Conta</label>
+            <input type="text" id="numeroConta" name="numeroConta" placeholder="Digite o número da conta" required>
+        
+            <label for="mes">Mês</label>
+            <select id="mes" name="mes" required>
+                <option value="">Selecione o mês</option>
+                <option value="01">Janeiro</option>
+                <option value="02">Fevereiro</option>
+                <option value="03">Março</option>
+                <option value="04">Abril</option>
+                <option value="05">Maio</option>
+                <option value="06">Junho</option>
+                <option value="07">Julho</option>
+                <option value="08">Agosto</option>
+                <option value="09">Setembro</option>
+                <option value="10">Outubro</option>
+                <option value="11">Novembro</option>
+                <option value="12">Dezembro</option>
+            </select>
+        
+            <label for="ano">Ano</label>
+            <input type="number" id="ano" name="ano" placeholder="Digite o ano" required>
+        
+            <!-- Campos opcionais -->
+            <label for="agruparCNAB">Agrupar CNAB</label>
+            <select id="agruparCNAB" name="agruparCNAB">
+                <option value="">Selecione</option>
+                <option value="false">Não</option>
+                <option value="true">Sim</option>
+            </select>
+
+            <label for="diaInicial">Dia Inicial (opcional)</label>
+            <input type="number" id="diaInicial" name="diaInicial" placeholder="Dia inicial">
+        
+            <label for="diaFinal">Dia Final (opcional)</label>
+            <input type="number" id="diaFinal" name="diaFinal" placeholder="Dia final">
+        
+            <button type="submit">Consultar</button>
+        </form>                
+    </div>
+    {% if saldo_anterior and saldo_atual %}
+    <div class="saldo-info">
+        <h3>Saldo Anterior: {{ saldo_anterior }}</h3>
+        <h3>Saldo Atual: {{ saldo_atual }}</h3>
+    </div>
+    {% endif %}
+
+    <div class="results-container">
+        {% if resultados %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Data</th>
+                    <th>Descrição</th>
+                    <th>Valor</th>
+                    <th>CPF/CNPJ</th>
+                    <th>Tipo</th>
+                    <th>Data Lote</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in resultados %}
+                <tr>
+                    <td>{{ item.data }}</td>
+                    <td>{{ item.descricao }}</td>
+                    <td>{{ item.valor }}</td>
+                    <td>{{ item.cpfCnpj }}</td>
+                    <td>{{ item.tipo }}</td>
+                    <td>{{ item.dataLote }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p style="text-align: center; color: #e0e0e0;">Nenhuma transação encontrada.</p>
+        {% endif %}
+    </div>    
+</div>
+{% endblock %}

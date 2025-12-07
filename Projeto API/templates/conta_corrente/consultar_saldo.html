@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+
+{% block title %}Consultar Saldo{% endblock %}
+
+{% block content %}
+<style>
+    .btn-back {
+        display: inline-flex;
+        align-items: center;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        border: 2px solid #4caf50;
+        background: transparent;
+        color: #4caf50;
+        margin-bottom: 20px;
+        position: absolute;
+        top: 77.3px;
+        left: 70.5px;
+        transition: all 0.3s ease;
+    }
+
+    .btn-back:hover {
+        background: #4caf50;
+        color: #ffffff;
+    }
+
+    .btn-back i {
+        font-size: 1.2rem;
+        margin-right: 8px;
+    }
+
+    .form-container {
+        margin-top: 120px;
+        text-align: center;
+        font-family: 'Orbitron', sans-serif;
+        color: #e0e0e0;
+    }
+
+    .form-container h2 {
+        color: #4caf50;
+        font-size: 2rem;
+        margin-bottom: 20px;
+    }
+
+    .form-container form input,
+    .form-container form select,
+    .form-container form button {
+        width: 300px;
+        margin: 10px 0;
+        padding: 10px;
+        border-radius: 5px;
+        border: 2px solid #4caf50;
+        background: #161b22;
+        color: #e0e0e0;
+        outline: none;
+    }
+
+    .form-container form button {
+        background: #4caf50;
+        color: #161b22;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .form-container form button:hover {
+        background: #34a853;
+    }
+
+    .saldo-container {
+        margin-top: 30px;
+        text-align: center;
+    }
+
+    .saldo-container ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .saldo-container li {
+        font-size: 1.5rem;
+        margin: 10px 0;
+    }
+
+    .saldo-container li span {
+        font-weight: bold;
+        color: #4caf50;
+    }
+
+    .erro {
+        color: red;
+        margin-top: 20px;
+    }
+</style>
+
+<a href="/conta_corrente" class="btn-back">
+    <i>&larr;</i> Voltar
+</a>
+
+<div class="form-container">
+    <h2>Consultar Saldo</h2>
+    <form method="POST" action="/conta_corrente/consultar_saldo">
+        <input type="text" name="numeroContaCorrente" placeholder="Número da Conta (Opcional)">
+        <button type="submit">Consultar</button>
+    </form>    
+</div>
+
+<div class="saldo-container">
+    {% if saldo %}
+    <ul>
+        <li>Saldo Disponível: <span>{{ saldo.saldo }}</span></li>
+        <li>Saldo Bloqueado: <span>{{ saldo.saldoBloqueado }}</span></li>
+        <li>Saldo Limite: <span>{{ saldo.saldoLimite }}</span></li>
+    </ul>
+    {% elif erro %}
+    <p class="erro">{{ erro }}</p>
+    {% endif %}
+</div>
+{% endblock %}

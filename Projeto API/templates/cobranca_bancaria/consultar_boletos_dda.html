@@ -1,0 +1,201 @@
+{% extends 'base.html' %}
+
+{% block title %}Consultar Boletos DDA{% endblock %}
+
+{% block content %}
+<style>
+    .btn-back {
+        display: inline-flex;
+        align-items: center;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        border: 2px solid #4caf50;
+        background: transparent;
+        color: #4caf50;
+        margin-bottom: 20px;
+        position: absolute;
+        top: 77.3px;
+        left: 70.5px;
+        transition: all 0.3s ease;
+    }
+
+    .btn-back:hover {
+        background: #4caf50;
+        color: #ffffff;
+    }
+
+    .form-container {
+        margin-top: 120px;
+        text-align: center;
+        font-family: 'Orbitron', sans-serif;
+        color: #e0e0e0;
+    }
+
+    .form-container h2 {
+        color: #4caf50;
+        font-size: 2rem;
+        margin-bottom: 20px;
+    }
+
+    .form-container form input,
+    .form-container form select,
+    .form-container form button {
+        width: 300px;
+        margin: 10px 0;
+        padding: 10px;
+        border-radius: 5px;
+        border: 2px solid #4caf50;
+        background: #161b22;
+        color: #e0e0e0;
+        outline: none;
+    }
+
+    .form-container form button {
+        background: #4caf50;
+        color: #161b22;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .form-container form button:hover {
+        background: #34a853;
+    }
+
+    .resultado-container {
+        margin-top: 30px;
+        text-align: left;
+        font-family: 'Orbitron', sans-serif;
+        color: #e0e0e0;
+        padding: 0 20px;
+    }
+
+    .resultado-container h3 {
+        color: #4caf50;
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+    }
+
+    .resultado-container ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .resultado-container ul li {
+        font-size: 1.2rem;
+        margin: 5px 0;
+    }
+
+    .resultado-container ul li span {
+        font-weight: bold;
+        color: #4caf50;
+    }
+
+    .erro {
+        color: red;
+        margin-top: 20px;
+    }
+</style>
+
+<a href="/cobranca_bancaria" class="btn-back">
+    <i>&larr;</i> Voltar
+</a>
+
+<div class="form-container">
+    <h2>Consultar Boletos DDA</h2>
+    <form method="POST" onsubmit="formatDateBeforeSubmit(event)">
+        <input type="text" name="numeroConta" placeholder="Número da Conta" required>
+        <input type="text" id="dataInicial" name="dataInicial" placeholder="Data Inicial (dd/mm/aaaa)" required>
+        <input type="text" id="dataFinal" name="dataFinal" placeholder="Data Final (dd/mm/aaaa)" required>
+        <select name="situacao" required>
+            <option value="">Selecione a Situação</option>
+            <option value="1">Em aberto</option>
+            <option value="2">Agendado</option>
+            <option value="3">Liquidado</option>
+            <option value="4">Baixado</option>
+        </select>
+        <select name="tipoData" required>
+            <option value="">Selecione o Tipo de Data</option>
+            <option value="1">Data de vencimento</option>
+            <option value="2">Data de emissão</option>
+            <option value="3">Data de inclusão</option>
+        </select>
+        <button type="submit">Consultar</button>
+    </form>
+</div>
+
+<div class="resultado-container">
+    {% if erro %}
+    <p class="erro">{{ erro }}</p>
+    {% elif resultados %}
+    {% for boleto in resultados %}
+    <h3>Boleto {{ loop.index }}</h3>
+    <ul>
+        <li>Beneficiário: <span>{{ boleto.nomeRazaoSocialBeneficiario }}</span></li>
+        <li>Pagador: <span>{{ boleto.nomeRazaoSocialPagador }}</span></li>
+        <li>Valor: <span>R$ {{ boleto.valorBoleto }}</span></li>
+        <li>Vencimento: <span>{{ boleto.dataVencimentoBoleto }}</span></li>
+        <li>Situação: <span>{{ boleto.descricaoSituacaoBoleto }}</span></li>
+        <li>Código de Barras: <span>{{ boleto.numeroCodigoBarras }}</span></li>
+    </ul>
+    {% endfor %}
+    {% endif %}
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+    const formatField = (id) => {
+        const input = document.getElementById(id);
+
+        input.addEventListener("input", function (e) {
+            let value = e.target.value.replace(/\D/g, ""); // Remove caracteres não numéricos
+            let dia = value.slice(0, 2);
+            let mes = value.slice(2, 4);
+            let ano = value.slice(4, 8);
+
+            // Limita o dia a 31 e o mês a 12
+            if (dia > 31) dia = "31";
+            if (mes > 12) mes = "12";
+
+            // Atualiza o valor formatado no campo
+            if (ano) {
+                e.target.value = `${dia}/${mes}/${ano}`;
+            } else if (mes) {
+                e.target.value = `${dia}/${mes}`;
+            } else if (dia) {
+                e.target.value = `${dia}`;
+            }
+        });
+
+        input.addEventListener("blur", function () {
+            const [dia, mes, ano] = input.value.split("/");
+            if (dia && mes && ano) {
+                input.dataset.value = `${ano}-${mes}-${dia}`; // Armazena o valor no formato ISO
+            }
+        });
+    };
+
+    formatField("dataInicial");
+    formatField("dataFinal");
+});
+
+function formatDateBeforeSubmit(event) {
+    const inputs = ["dataInicial", "dataFinal"];
+    for (const id of inputs) {
+        const input = document.getElementById(id);
+        if (input.dataset.value) {
+            input.value = input.dataset.value; // Atualiza o valor para formato ISO
+        } else {
+            alert(`Data inválida no campo: ${id.replace("data", "Data ")}`);
+            event.preventDefault();
+            return;
+        }
+    }
+}
+</script>
+{% endblock %}

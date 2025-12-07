@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+{% block title %}Conta Corrente{% endblock %}
+
+{% block content %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;600&display=swap');
+
+    /* Botão de Voltar */
+    .btn-back {
+        display: inline-flex;
+        align-items: center;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        border: 2px solid #4caf50;
+        background: transparent;
+        color: #4caf50;
+        margin: 20px 0;
+        transition: all 0.3s ease;
+    }
+
+    .btn-back:hover {
+        background: #4caf50;
+        color: #ffffff;
+    }
+
+    .btn-back i {
+        font-size: 1.2rem;
+        margin-right: 8px;
+    }
+
+    /* Ajuste do Conteúdo */
+    .options-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 30px;
+        height: 60vh; /* Ajuste simples para evitar problemas */
+        text-align: center;
+    }
+
+    .options-container h1 {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #4caf50;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    .btn-custom {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.1rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        text-decoration: none;
+        padding: 15px 40px;
+        border-radius: 10px;
+        border: 2px solid transparent;
+        background: linear-gradient(90deg, #34a853, #4caf50);
+        color: #0d1117;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .btn-custom:hover {
+        color: #ffffff;
+        background: linear-gradient(90deg, #4caf50, #34a853);
+        border-color: #4caf50;
+        box-shadow: 0 8px 20px rgba(76, 175, 80, 0.6);
+    }
+
+    .btn-custom::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.2);
+        transform: skewX(-45deg);
+        transition: left 0.4s ease;
+    }
+
+    .btn-custom:hover::after {
+        left: 100%;
+    }
+</style>
+
+<div class="container">
+    <!-- Botão de Voltar -->
+    <a href="/" class="btn-back">
+        <i>&larr;</i> Voltar
+    </a>
+
+    <!-- Título e Botões -->
+    <div class="options-container">
+        <h1>Conta Corrente</h1>
+        <a href="/conta_corrente/recuperar_extrato" class="btn-custom">Recuperar Extrato</a>
+        <a href="/conta_corrente/consultar_saldo" class="btn-custom">Consultar Saldo</a>
+    </div>
+</div>
+{% endblock %}

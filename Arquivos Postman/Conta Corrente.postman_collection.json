@@ -1,0 +1,144 @@
+{
+	"info": {
+		"_postman_id": "28e2d3d6-16e2-4d86-ae4e-4dc67814fbe8",
+		"name": "Conta Corrente",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "39662529"
+	},
+	"item": [
+		{
+			"name": "Recupera extrato",
+			"protocolProfileBehavior": {
+				"disabledSystemHeaders": {}
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "1301865f-c6bc-38f3-9f49-666dbcfc59c3",
+						"type": "text"
+					},
+					{
+						"key": "client_id",
+						"value": "9b5e603e428cc477a2841e2683c92d21",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Content-Transfer-Encoding",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://sandbox.sicoob.com.br/sicoob/sandbox/conta-corrente/v4/extrato/:mes/:ano?numeroContaCorrente=57390010&agruparCNAB=&diaFinal&diaInicial=",
+					"protocol": "https",
+					"host": [
+						"sandbox",
+						"sicoob",
+						"com",
+						"br"
+					],
+					"path": [
+						"sicoob",
+						"sandbox",
+						"conta-corrente",
+						"v4",
+						"extrato",
+						":mes",
+						":ano"
+					],
+					"query": [
+						{
+							"key": "numeroContaCorrente",
+							"value": "57390010"
+						},
+						{
+							"key": "agruparCNAB",
+							"value": ""
+						},
+						{
+							"key": "diaFinal",
+							"value": null
+						},
+						{
+							"key": "diaInicial",
+							"value": ""
+						}
+					],
+					"variable": [
+						{
+							"key": "mes",
+							"value": "11"
+						},
+						{
+							"key": "ano",
+							"value": "2024"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Saldo",
+			"protocolProfileBehavior": {
+				"disabledSystemHeaders": {}
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "1301865f-c6bc-38f3-9f49-666dbcfc59c3",
+						"type": "text"
+					},
+					{
+						"key": "client_id",
+						"value": "9b5e603e428cc477a2841e2683c92d21",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Content-Transfer-Encoding",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://sandbox.sicoob.com.br/sicoob/sandbox/conta-corrente/v4/saldo?numeroContaCorrente",
+					"protocol": "https",
+					"host": [
+						"sandbox",
+						"sicoob",
+						"com",
+						"br"
+					],
+					"path": [
+						"sicoob",
+						"sandbox",
+						"conta-corrente",
+						"v4",
+						"saldo"
+					],
+					"query": [
+						{
+							"key": "numeroContaCorrente",
+							"value": null
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

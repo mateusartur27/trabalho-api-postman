@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block title %}Página Inicial{% endblock %}
+
+{% block content %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;600&display=swap');
+    .hero {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        height: 80vh;
+    }
+
+    .hero h1 {
+        font-family: 'Orbitron', sans-serif; /* Fonte futurista */
+        font-size: 3rem;
+        font-weight: 700;
+        color: #4caf50;
+        margin-bottom: 20px;
+        text-transform: uppercase; /* Para um visual ainda mais tecnológico */
+        text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.6); /* Sombra mais forte */
+        letter-spacing: 2px; /* Espaçamento entre letras */
+    }
+
+    .hero p {
+        font-size: 1.2rem;
+        font-family: 'Poppins', sans-serif;
+        font-weight: 300;
+        color: #9aa5b1;
+        margin-bottom: 40px;
+    }
+
+    .btn-custom {
+        display: inline-block;
+        font-family: 'Orbitron', sans-serif; /* Fonte futurista */
+        font-size: 1.1rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        text-decoration: none;
+        padding: 15px 40px;
+        border-radius: 10px; /* Bordas suavemente arredondadas */
+        border: 2px solid transparent;
+        background: linear-gradient(90deg, #34a853, #4caf50);
+        color: #0d1117;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .btn-custom:hover {
+        color: #ffffff; /* Muda a cor do texto no hover */
+        background: linear-gradient(90deg, #4caf50, #34a853);
+        border-color: #4caf50; /* Destaque na borda */
+        box-shadow: 0 8px 20px rgba(76, 175, 80, 0.6);
+    }
+
+    .btn-custom::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.2);
+        transform: skewX(-45deg);
+        transition: left 0.4s ease;
+    }
+
+    .btn-custom:hover::after {
+        left: 100%;
+    }
+
+    .btn-container {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+    }
+</style>
+
+<div class="hero">
+    <h1>Bem-vindo ao Sistema Financeiro!</h1>
+    <p>Simplifique o gerenciamento de suas finanças com eficiência e estilo.</p>
+    <div class="btn-container">
+        <a href="/conta_corrente" class="btn-custom">Conta Corrente</a>
+
+        <a href="/cobranca_bancaria" class="btn-custom">Cobrança Bancária</a>
+    </div>
+</div>
+{% endblock %}

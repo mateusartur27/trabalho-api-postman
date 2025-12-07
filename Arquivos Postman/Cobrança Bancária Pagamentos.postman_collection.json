@@ -1,0 +1,270 @@
+{
+	"info": {
+		"_postman_id": "1eb2c559-7aa0-4fec-92b2-9a66774cf1a1",
+		"name": "Cobrança Bancária Pagamentos",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "39662529"
+	},
+	"item": [
+		{
+			"name": "Consultar Boleto",
+			"protocolProfileBehavior": {
+				"disabledSystemHeaders": {}
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "1301865f-c6bc-38f3-9f49-666dbcfc59c3",
+						"type": "text"
+					},
+					{
+						"key": "client_id",
+						"value": "9b5e603e428cc477a2841e2683c92d21",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Content-Transfer-Encoding",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://sandbox.sicoob.com.br/sicoob/sandbox/cobranca-bancaria-pagamentos/v3/boletos/:codigoBarras?dataPagamento=2024-11-10&numeroConta=57390010",
+					"protocol": "https",
+					"host": [
+						"sandbox",
+						"sicoob",
+						"com",
+						"br"
+					],
+					"path": [
+						"sicoob",
+						"sandbox",
+						"cobranca-bancaria-pagamentos",
+						"v3",
+						"boletos",
+						":codigoBarras"
+					],
+					"query": [
+						{
+							"key": "dataPagamento",
+							"value": "2024-11-10"
+						},
+						{
+							"key": "numeroConta",
+							"value": "57390010"
+						}
+					],
+					"variable": [
+						{
+							"key": "codigoBarras",
+							"value": "36490000500005315290600000004945270000000009990"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Consultar comprovante de pagamento",
+			"protocolProfileBehavior": {
+				"disabledSystemHeaders": {}
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "1301865f-c6bc-38f3-9f49-666dbcfc59c3",
+						"type": "text"
+					},
+					{
+						"key": "client_id",
+						"value": "9b5e603e428cc477a2841e2683c92d21",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Content-Transfer-Encoding",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://sandbox.sicoob.com.br/sicoob/sandbox/cobranca-bancaria-pagamentos/v3/boletos/pagamentos/:idPagamento/comprovantes?numeroConta=57390010",
+					"protocol": "https",
+					"host": [
+						"sandbox",
+						"sicoob",
+						"com",
+						"br"
+					],
+					"path": [
+						"sicoob",
+						"sandbox",
+						"cobranca-bancaria-pagamentos",
+						"v3",
+						"boletos",
+						"pagamentos",
+						":idPagamento",
+						"comprovantes"
+					],
+					"query": [
+						{
+							"key": "numeroConta",
+							"value": "57390010"
+						}
+					],
+					"variable": [
+						{
+							"key": "idPagamento",
+							"value": "4823456789012345678"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Consultar comprovante de pagamento através do Idempotency",
+			"protocolProfileBehavior": {
+				"disabledSystemHeaders": {}
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "1301865f-c6bc-38f3-9f49-666dbcfc59c3",
+						"type": "text"
+					},
+					{
+						"key": "client_id",
+						"value": "9b5e603e428cc477a2841e2683c92d21",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Content-Transfer-Encoding",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://sandbox.sicoob.com.br/sicoob/sandbox/cobranca-bancaria-pagamentos/v3/boletos/pagamentos/:idempotency/idempotency/comprovantes",
+					"protocol": "https",
+					"host": [
+						"sandbox",
+						"sicoob",
+						"com",
+						"br"
+					],
+					"path": [
+						"sicoob",
+						"sandbox",
+						"cobranca-bancaria-pagamentos",
+						"v3",
+						"boletos",
+						"pagamentos",
+						":idempotency",
+						"idempotency",
+						"comprovantes"
+					],
+					"variable": [
+						{
+							"key": "idempotency",
+							"value": "Qualquer string"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Consultar Boletos DDA",
+			"protocolProfileBehavior": {
+				"disabledSystemHeaders": {}
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "1301865f-c6bc-38f3-9f49-666dbcfc59c3",
+						"type": "text"
+					},
+					{
+						"key": "client_id",
+						"value": "9b5e603e428cc477a2841e2683c92d21",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Content-Transfer-Encoding",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://sandbox.sicoob.com.br/sicoob/sandbox/cobranca-bancaria-pagamentos/v3/boletos?numeroConta=57390010&dataInicial=2024-11-01&dataFinal=2024-11-25&situacao=2&tipoData=3",
+					"protocol": "https",
+					"host": [
+						"sandbox",
+						"sicoob",
+						"com",
+						"br"
+					],
+					"path": [
+						"sicoob",
+						"sandbox",
+						"cobranca-bancaria-pagamentos",
+						"v3",
+						"boletos"
+					],
+					"query": [
+						{
+							"key": "numeroConta",
+							"value": "57390010"
+						},
+						{
+							"key": "dataInicial",
+							"value": "2024-11-01"
+						},
+						{
+							"key": "dataFinal",
+							"value": "2024-11-25"
+						},
+						{
+							"key": "situacao",
+							"value": "2"
+						},
+						{
+							"key": "tipoData",
+							"value": "3"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

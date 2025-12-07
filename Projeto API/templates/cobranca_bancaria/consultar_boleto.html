@@ -1,0 +1,203 @@
+{% extends 'base.html' %}
+
+{% block title %}Consultar Boleto{% endblock %}
+
+{% block content %}
+<style>
+    .btn-back {
+        display: inline-flex;
+        align-items: center;
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        border: 2px solid #4caf50;
+        background: transparent;
+        color: #4caf50;
+        margin-bottom: 20px; /* Espaçamento abaixo do botão */
+        position: absolute;
+        top: 77.3px; /* Distância do topo */
+        left: 70.5px; /* Distância da esquerda */
+        transition: all 0.3s ease;
+    }
+
+    .btn-back:hover {
+        background: #4caf50;
+        color: #ffffff;
+    }
+
+    .btn-back i {
+        font-size: 1.2rem;
+        margin-right: 8px;
+    }
+
+    .form-container {
+        margin-top: 120px;
+        text-align: center;
+        font-family: 'Orbitron', sans-serif;
+        color: #e0e0e0;
+    }
+
+    .form-container h2 {
+        color: #4caf50;
+        font-size: 2rem;
+        margin-bottom: 20px;
+    }
+
+    .form-container form input,
+    .form-container form button {
+        width: 300px;
+        margin: 10px 0;
+        padding: 10px;
+        border-radius: 5px;
+        border: 2px solid #4caf50;
+        background: #161b22;
+        color: #e0e0e0;
+        outline: none;
+    }
+
+    .form-container form button {
+        background: #4caf50;
+        color: #161b22;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .form-container form button:hover {
+        background: #34a853;
+    }
+
+    .resultado-container {
+        margin-top: 30px;
+        text-align: left;
+        font-family: 'Orbitron', sans-serif;
+        color: #e0e0e0;
+        padding: 0 20px;
+    }
+
+    .resultado-container h3 {
+        color: #4caf50;
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+    }
+
+    .resultado-container ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .resultado-container ul li {
+        font-size: 1.2rem;
+        margin: 5px 0;
+    }
+
+    .resultado-container ul li span {
+        font-weight: bold;
+        color: #4caf50;
+    }
+
+    .erro {
+        color: red;
+        margin-top: 20px;
+    }
+</style>
+
+<a href="/cobranca_bancaria" class="btn-back">
+    <i>&larr;</i> Voltar
+</a>
+
+<div class="form-container">
+    <h2>Consultar Boleto</h2>
+    <form method="POST" onsubmit="formatDateBeforeSubmit(event)">
+        <input type="text" name="codigoBarras" placeholder="Código de Barras" required>
+        <input type="text" name="numeroConta" placeholder="Número da Conta" required>
+        <input type="text" id="dataPagamento" name="dataPagamento" placeholder="Data de Pagamento (Opcional)">
+        <button type="submit">Consultar</button>
+    </form>    
+</div>
+
+<div class="resultado-container">
+    {% if erro %}
+    <p class="erro">{{ erro }}</p>
+    {% elif resultado %}
+    <h3>Beneficiário</h3>
+    <ul>
+        <li>Nome: <span>{{ resultado.nomeRazaoSocialBeneficiario }}</span></li>
+        <li>CPF/CNPJ: <span>{{ resultado.numeroCpfCnpjBeneficiario }}</span></li>
+        <li>Nome Fantasia: <span>{{ resultado.nomeFantasiaBeneficiario }}</span></li>
+    </ul>
+
+    <h3>Pagador</h3>
+    <ul>
+        <li>Nome: <span>{{ resultado.nomeRazaoSocialPagador }}</span></li>
+        <li>CPF/CNPJ: <span>{{ resultado.numeroCpfCnpjPagador }}</span></li>
+        <li>Nome Fantasia: <span>{{ resultado.nomeFantasiaPagador }}</span></li>
+    </ul>
+
+    <h3>Detalhes do Boleto</h3>
+    <ul>
+        <li>Código de Barras: <span>{{ resultado.codigoBarras }}</span></li>
+        <li>Linha Digitável: <span>{{ resultado.numeroLinhaDigitavel }}</span></li>
+        <li>Vencimento: <span>{{ resultado.dataVencimentoBoleto }}</span></li>
+        <li>Data Limite: <span>{{ resultado.dataLimitePagamentoBoleto }}</span></li>
+        <li>Valor: <span>R$ {{ resultado.valorBoleto }}</span></li>
+        <li>Multa/Mora: <span>R$ {{ resultado.valorMultaMora }}</span></li>
+        <li>Situação: <span>{{ resultado.codigoSituacaoBoletoPagamento }}</span></li>
+    </ul>
+    {% endif %}
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+    const inputData = document.getElementById("dataPagamento");
+
+    // Formata e valida o valor enquanto o usuário digita
+    inputData.addEventListener("input", function (e) {
+        let value = e.target.value.replace(/\D/g, ""); // Remove caracteres não numéricos
+        let dia = value.slice(0, 2);
+        let mes = value.slice(2, 4);
+        let ano = value.slice(4, 8);
+
+        // Limita o dia a 31 e o mês a 12
+        if (dia > 31) dia = "31";
+        if (mes > 12) mes = "12";
+
+        // Atualiza o valor formatado no campo
+        if (ano) {
+            e.target.value = `${dia}/${mes}/${ano}`;
+        } else if (mes) {
+            e.target.value = `${dia}/${mes}`;
+        } else if (dia) {
+            e.target.value = `${dia}`;
+        }
+    });
+
+    // Converte para formato ISO ao perder o foco
+    inputData.addEventListener("blur", function () {
+        const [dia, mes, ano] = inputData.value.split("/");
+        if (dia && mes && ano && dia.length === 2 && mes.length === 2 && ano.length === 4) {
+            inputData.dataset.value = `${ano}-${mes}-${dia}`; // Armazena no formato ISO
+        } else {
+            inputData.dataset.value = ""; // Limpa caso a data seja inválida
+        }
+    });
+});
+
+function formatDateBeforeSubmit(event) {
+    const inputData = document.getElementById("dataPagamento");
+    const [dia, mes, ano] = inputData.value.split("/");
+
+    if (dia && mes && ano && dia.length === 2 && mes.length === 2 && ano.length === 4) {
+        inputData.value = `${ano}-${mes}-${dia}`; // Define o valor no formato ISO
+    } else {
+        alert("Data de pagamento inválida. Por favor, insira uma data no formato DD/MM/AAAA.");
+        event.preventDefault(); // Cancela o envio do formulário
+    }
+}
+</script>
+
+{% endblock %}
